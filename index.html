@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app62-random-bgcolor-display</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>app62-random-bgcolor-display 🎨</h1>
+  <p>ボタンを押すと背景色がランダムに変わります</p>
+  <button id="bgBtn">実行</button>
+  <p id="colorCode"></p>
+
+  <script>
+    /*---- 1) DOM参照 ---------------------------*/
+    const bgBtnEl = document.getElementById('bgBtn');
+    const colorCodeEl = document.getElementById('colorCode');
+
+    /*---- 2) 関数 ------------------------------*/
+    // TODO: ランダムなカラーコードを生成する
+    // TODO: document.body.style.backgroundColor に代入して背景色を変える
+    const colorCodeFunc = () => {
+      // ランダムなカラーコードの生成
+      const randomColorValue = "#" + Math.floor(Math.random() * 16777215).toString(16);
+      // 背景色を変える
+      document.body.style.backgroundColor = randomColorValue;
+      // 背景色コードを表示
+      colorCodeEl.textContent = `現在の色コード：${randomColorValue}`;
+    };
+
+    /*---- 3) イベント登録 ----------------------*/
+    // TODO: ボタンがクリックされたときに関数を呼び出す
+    bgBtnEl.addEventListener('click', () => {
+      colorCodeFunc();
+    });
+  </script>
+</body>
+</html>
